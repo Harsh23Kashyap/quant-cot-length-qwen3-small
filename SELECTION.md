@@ -1,6 +1,5 @@
 # Paper selection
 
-Checked 2026-12-01. Harsh asked for speed (1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No pre-screen file exists at tracker/eligibility/minjia-zhang-uiuc.json (checked 2026-12-01), so nothing was inherited. Candidates came from the arXiv author listing (export.arxiv.org, sorted by date), read in order, filtered for a result that can show at small scale on a CPU.
 
 ## Candidate 1: Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models
 
