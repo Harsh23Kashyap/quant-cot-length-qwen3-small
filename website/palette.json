@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "ink on paper (light)", "fg": "#24221f", "bg": "#f3f1ec", "kind": "text"},
+ {"name": "muted on paper (light)", "fg": "#5a554d", "bg": "#f3f1ec", "kind": "text"},
+ {"name": "accent on paper (light)", "fg": "#9e442d", "bg": "#f3f1ec", "kind": "text"},
+ {"name": "ink on sheet (light)", "fg": "#24221f", "bg": "#ffffff", "kind": "text"},
+ {"name": "accent on sheet (light)", "fg": "#9e442d", "bg": "#ffffff", "kind": "text"},
+ {"name": "BF16 tape on sheet (light)", "fg": "#4d5b66", "bg": "#ffffff", "kind": "ui"},
+ {"name": "RTN tape on sheet (light)", "fg": "#9e442d", "bg": "#ffffff", "kind": "ui"},
+ {"name": "cap wall on sheet (light)", "fg": "#24221f", "bg": "#ffffff", "kind": "ui"},
+ {"name": "ink on paper (dark)", "fg": "#ece8e0", "bg": "#1c1b19", "kind": "text"},
+ {"name": "muted on paper (dark)", "fg": "#b3ac9f", "bg": "#1c1b19", "kind": "text"},
+ {"name": "accent on paper (dark)", "fg": "#e0907a", "bg": "#1c1b19", "kind": "text"},
+ {"name": "ink on sheet (dark)", "fg": "#ece8e0", "bg": "#262522", "kind": "text"},
+ {"name": "accent on sheet (dark)", "fg": "#e0907a", "bg": "#262522", "kind": "text"},
+ {"name": "BF16 tape on sheet (dark)", "fg": "#a9b8c4", "bg": "#262522", "kind": "ui"},
+ {"name": "RTN tape on sheet (dark)", "fg": "#e0907a", "bg": "#262522", "kind": "ui"},
+ {"name": "cap wall on sheet (dark)", "fg": "#ece8e0", "bg": "#262522", "kind": "ui"}
+]}

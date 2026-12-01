@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Does RTN-INT4 lengthen Qwen3-0.6B's chains of thought?</title>
+  <meta name="description" content="An independent small-scale study of Quantization Inflates Reasoning: BF16 against RTN-INT4 chain-of-thought length on GSM8K problems.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of arXiv 2606.25519v2, Quantization Inflates Reasoning</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does 4-bit quantization make a small reasoning model think longer?</h1>
+          <p class="paper-says"><span class="tag">The paper, Qwen3-4B, greedy</span> The source paper reports that Qwen3-4B on GSM8K writes 1,139 chain-of-thought tokens in BF16 and 1,548 under INT4 RTN, a 35.9% increase (Table 2).</p>
+          <p class="finding"><span class="tag">Our run, Qwen3-0.6B, sampling</span> On 68 GSM8K test problems, RTN-INT4 wrote the longer chain of thought on 55 of 61 non-tied problems (0.90) and the shorter one on 6 (exact sign test p = 5.4e-11).</p>
+          <p class="control">Control: BF16 Qwen3-0.6B with the same prompt, sampling settings, per-problem seeds and 4,096-token cap averaged 1,522.8 tokens; RTN-INT4 averaged 2,670.0, a CTIR of +75.3%.</p>
+        </div>
+        <figure class="lead-example" aria-labelledby="ex-cap">
+          <figcaption id="ex-cap">Saved example: GSM8K test row 10, both tapes to the same scale, cap wall at 4,096 tokens</figcaption>
+          <div id="lead-tapes"></div>
+          <button id="open-example" type="button" class="primary">Open this problem in the bench</button>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: Qwen3-4B, greedy decoding, GSM8K</h2>
+          <p>The paper asks whether weight quantization changes how long reasoning models think, as well as how accurate they are. It runs models in BF16 and under several 4-bit quantizers and counts the tokens each writes inside its reasoning span. Its measure is CTIR, the ratio of mean chain-of-thought length under quantization to the mean in BF16, minus one.</p>
+          <p>The cell this study targets: Qwen3-4B on GSM8K, 1,139 tokens in BF16 and 1,548 under INT4 RTN, a 35.9% increase. We quote this number and did not reproduce it; no 4B run was done here.</p>
+        </article>
+        <article class="half ours" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: Qwen3-0.6B, model-card sampling, 68 GSM8K problems</h2>
+          <p>We asked a narrower question: does RTN-INT4 at group size 128 lengthen Qwen3-0.6B's chain of thought on most problems, or only on a few that run to the cap? The target and the test were sealed before the run: a share of at least 0.70 with p below 0.05, and at least 54 non-tied pairs.</p>
+          <p>Result: 55 of 61 non-tied problems ran longer under RTN-INT4 (0.90), p = 5.4e-11, so the target is met. Over the 37 of 68 problems where both runs closed their reasoning span, CTIR is +69.5%, which the protocol reads as a broad shift rather than a runaway tail.</p>
+          <p>How close this is to the paper: same direction, different setup. The +75.3% here is not comparable in size to the paper's +35.9%: model size, decoding and the 4,096 cap all differ. Greedy decoding failed our sanity check on a 10-row development slice (BF16 capped on 5 of 10 and got 4 of 10 right), so we used the model card's sampling settings instead.</p>
+          <p>Checks: a separately written validator recomputed every count from the stored token ids (34 of 34 checks pass, 7 of 7 planted corruptions rejected), and a clean rerun matched 136 of 136 output rows token for token.</p>
+        </article>
+      </section>
+
+      <section class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Problem bench: our 68 problems, Qwen3-0.6B, BF16 against RTN-INT4</h2>
+        <p class="note">Pick a problem to see both chains of thought as tapes, the answers and the opening and closing lines of each trace. Trace text is model output, quoted as written.</p>
+        <div class="bench-grid">
+          <div class="picker">
+            <label for="filter">Show</label>
+            <select id="filter">
+              <option value="all">All problems</option>
+              <option value="longer">RTN-INT4 longer</option>
+              <option value="shorter">RTN-INT4 shorter</option>
+              <option value="tie">Ties (both capped)</option>
+            </select>
+            <ul id="case-list" class="scroll-region" role="listbox" aria-label="Problems" tabindex="0"></ul>
+          </div>
+          <div class="sheet" id="sheet" aria-live="polite"></div>
+        </div>
+        <div class="bench-actions">
+          <label for="compare">Compare with</label>
+          <select id="compare"></select>
+          <button id="play" type="button">Draw tapes</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="muted">paused</span>
+          <button id="export" type="button" class="primary">Export comparison</button>
+        </div>
+        <div id="compare-sheet" class="sheet compare"></div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Measured chart: chain-of-thought length per problem, our run</h2>
+        <p class="note">Each dot is one of the 68 problems. Dots above the diagonal ran longer under RTN-INT4. Dots in the top right corner hit the 4,096 cap in both runs; all 7 ties sit there.</p>
+        <p class="axis-note">Up: RTN-INT4 tokens. Across: BF16 tokens. Clay dots ran longer under RTN-INT4.</p>
+        <div id="scatter"></div>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>What the application does</summary>
+          <p>The bench lists the 68 problems from the sealed run. Selecting one shows its two chains of thought to scale, whether each closed before the cap, the predicted and gold answers, and excerpts from the trace. The compare picker adds a second problem. Export writes a JSON file with both problems, the package version, the data sha256 and the claim ids; <code>tools/check_export.py</code> accepts it only if every value matches the bundled data.</p>
+        </details>
+        <details>
+          <summary>Methods of our run</summary>
+          <p>Qwen3-0.6B run with mlx on one laptop, BF16 against round-to-nearest INT4 at group size 128. GSM8K test rows 10 to 77, fixed before the run. Model-card sampling (temperature 0.6, top-p 0.95, top-k 20) with one seed per problem, shared across both configurations. Chain-of-thought length is the token count before <code>&lt;/think&gt;</code>, or up to the 4,096 cap when the span did not close. Primary test: exact two-sided sign test on the non-tied pairs.</p>
+        </details>
+        <details>
+          <summary>Secondary measures, our run: Qwen3-0.6B, 68 problems</summary>
+          <p>BF16 hit the 4,096-token cap on 8 of 68 problems and RTN-INT4 on 30 of 68; 23 problems capped only under RTN-INT4 and 1 only under BF16 (exact McNemar p = 3.0e-6). Accuracy was 54 of 68 for BF16 and 34 of 68 for RTN-INT4. The paired median difference was 869.5 tokens (95% interval 388.5 to 1,352.0); the CTIR bootstrap 95% interval is 51.4% to 106.7%. Wilcoxon signed-rank p = 7.6e-10.</p>
+        </details>
+        <details>
+          <summary>Limits of our run</summary>
+          <p>One 0.6B model, 68 of GSM8K's 1,319 test problems, one seed per problem, RTN-INT4 at group size 128 only, and a 4,096-token cap. The cap truncates 30 of 68 RTN-INT4 spans, so mean lengths are lower bounds. RTN-INT4 also lost accuracy, so longer chains and wrong answers occur together and this study does not separate them. Greedy decoding on the cohort, Qwen3-4B, all 1,319 test problems, calibrated quantizers and other group sizes are unrun.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>Every headline number on this page comes from <code>claims.json</code> (claims C1 to C15). Per-problem token counts, answers and excerpts come from <code>results/runs/extension/</code> through <code>data.json</code>, which the build writes only after the validation record passes and its input hashes match, and which <code>build/check_projection.py</code> compares back field by field.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Source paper: "Quantization Inflates Reasoning", arXiv 2606.25519v2, CC BY 4.0; no authors' code was used. Model: Qwen/Qwen3-0.6B (Apache 2.0). Data: openai/gsm8k test split (MIT). Design review used the Unslop signs list by Damir Sokolovsky (CC BY 4.0).</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Quantization Inflates Reasoning" (arXiv 2606.25519v2); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

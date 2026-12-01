@@ -1,0 +1,14 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-023-prefs"],
+  "steps": [
+    {"name": "select a tied problem", "actions": [{"click": "[data-idx='12']"}], "expect": [{"text": ["#sheet h3", "GSM8K test row 12"]}]},
+    {"name": "open methods", "actions": [{"click": ".more details:nth-of-type(2) summary"}], "expect": [{"visible": ".more details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

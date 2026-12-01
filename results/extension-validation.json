@@ -1,0 +1,270 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/runs/extension/bf16.jsonl": "c51bed8fcebf48b0b49bbf2f02362871144f43e6367758558a5b545b10d52472",
+  "results/runs/extension/rtn4.jsonl": "45cd3a09838578eabd44e1286c10e9ec93f948b1bc899551f044836c81d1970b",
+  "results/runs/extension/summary.json": "b27de010c0439ce86adb58ca525fdd7de007b4552df06b74126eef0586253f44",
+  "cache/datasets/openai-gsm8k/main/test-00000-of-00001.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "GSM8K parquet sha256 matches environment/README.md",
+   "ok": true,
+   "detail": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+  },
+  {
+   "name": "sealed files unchanged since the seal",
+   "ok": true,
+   "detail": "10 of 10 match"
+  },
+  {
+   "name": "bf16 rows are cohort 10 to 77 in file order",
+   "ok": true,
+   "detail": "68 rows, first [10, 11, 12]"
+  },
+  {
+   "name": "bf16 disjoint from dev rows 0 to 9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bf16 no duplicate rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rtn4 rows are cohort 10 to 77 in file order",
+   "ok": true,
+   "detail": "68 rows, first [10, 11, 12]"
+  },
+  {
+   "name": "rtn4 disjoint from dev rows 0 to 9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rtn4 no duplicate rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "configs pair on the same rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-row counts, closure, answers recomputed from ids and text",
+   "ok": true,
+   "detail": "136 of 136 rows agree"
+  },
+  {
+   "name": "summary n matches recomputation",
+   "ok": true,
+   "detail": "recomputed 68, reported 68"
+  },
+  {
+   "name": "summary rtn_longer matches recomputation",
+   "ok": true,
+   "detail": "recomputed 55, reported 55"
+  },
+  {
+   "name": "summary rtn_shorter matches recomputation",
+   "ok": true,
+   "detail": "recomputed 6, reported 6"
+  },
+  {
+   "name": "summary ties matches recomputation",
+   "ok": true,
+   "detail": "recomputed 7, reported 7"
+  },
+  {
+   "name": "summary sign_test_p matches recomputation",
+   "ok": true,
+   "detail": "recomputed 5.380614009897755e-11, reported 5.380614009897755e-11"
+  },
+  {
+   "name": "summary ctir_pct matches recomputation",
+   "ok": true,
+   "detail": "recomputed 75.33509734239804, reported 75.33509734239804"
+  },
+  {
+   "name": "summary median_paired_diff matches recomputation",
+   "ok": true,
+   "detail": "recomputed 869.5, reported 869.5"
+  },
+  {
+   "name": "summary mean_cot_bf16 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 1522.8235294117646, reported 1522.8235294117646"
+  },
+  {
+   "name": "summary mean_cot_rtn4 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 2670.044117647059, reported 2670.044117647059"
+  },
+  {
+   "name": "summary ctir_pct_both_closed matches recomputation",
+   "ok": true,
+   "detail": "recomputed 69.46153377596394, reported 69.46153377596393"
+  },
+  {
+   "name": "summary n_both_closed matches recomputation",
+   "ok": true,
+   "detail": "recomputed 37, reported 37"
+  },
+  {
+   "name": "summary capped_bf16 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 8, reported 8"
+  },
+  {
+   "name": "summary capped_rtn4 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 30, reported 30"
+  },
+  {
+   "name": "summary capped_only_rtn4 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 23, reported 23"
+  },
+  {
+   "name": "summary capped_only_bf16 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 1, reported 1"
+  },
+  {
+   "name": "summary mcnemar_exact_p matches recomputation",
+   "ok": true,
+   "detail": "recomputed 2.9802322387695312e-06, reported 2.9802322387695312e-06"
+  },
+  {
+   "name": "summary acc_bf16 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 54, reported 54"
+  },
+  {
+   "name": "summary acc_rtn4 matches recomputation",
+   "ok": true,
+   "detail": "recomputed 34, reported 34"
+  },
+  {
+   "name": "summary wilcoxon_p matches recomputation",
+   "ok": true,
+   "detail": "recomputed 7.648902707079474e-10, reported 7.648902707079474e-10"
+  },
+  {
+   "name": "identity longer + shorter + ties = n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity capped_only difference = capped difference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "non-tied pairs clear the 54 floor",
+   "ok": true,
+   "detail": "61 non-tied"
+  },
+  {
+   "name": "reported CTIR interval within 3 points of an independent bootstrap",
+   "ok": true,
+   "detail": "independent 50.9 to 106.1, reported [51.40943614264155, 106.68492359030932]"
+  },
+  {
+   "name": "reported median-difference interval within 100 tokens of an independent bootstrap",
+   "ok": true,
+   "detail": "independent 388.5 to 1352.0, reported [388.5, 1352.0]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rtn4 rows",
+   "rejected": true,
+   "caught_by": [
+    "rtn4 rows are cohort 10 to 77 in file order",
+    "configs pair on the same rows"
+   ]
+  },
+  {
+   "name": "score change: rtn4 row cot_tokens + 300",
+   "rejected": true,
+   "caught_by": [
+    "per-row counts, closure, answers recomputed from ids and text"
+   ]
+  },
+  {
+   "name": "membership change: bf16 row relabelled to dev row 3",
+   "rejected": true,
+   "caught_by": [
+    "bf16 rows are cohort 10 to 77 in file order",
+    "bf16 disjoint from dev rows 0 to 9",
+    "configs pair on the same rows"
+   ]
+  },
+  {
+   "name": "membership change: drop one bf16 row",
+   "rejected": true,
+   "caught_by": [
+    "bf16 rows are cohort 10 to 77 in file order",
+    "configs pair on the same rows"
+   ]
+  },
+  {
+   "name": "label flip: rtn4 correct",
+   "rejected": true,
+   "caught_by": [
+    "per-row counts, closure, answers recomputed from ids and text"
+   ]
+  },
+  {
+   "name": "label flip: bf16 closed",
+   "rejected": true,
+   "caught_by": [
+    "per-row counts, closure, answers recomputed from ids and text"
+   ]
+  },
+  {
+   "name": "label flip: config name",
+   "rejected": true,
+   "caught_by": [
+    "per-row counts, closure, answers recomputed from ids and text"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "rtn_longer": 55,
+   "rtn_shorter": 6,
+   "ties": 7,
+   "share_longer_non_tied": 0.9016393442622951,
+   "sign_test_p": 5.380614009897755e-11
+  },
+  "verdict": "target met, broad shift",
+  "all": {
+   "n": 68,
+   "rtn_longer": 55,
+   "rtn_shorter": 6,
+   "ties": 7,
+   "share_longer_non_tied": 0.9016393442622951,
+   "sign_test_p": 5.380614009897755e-11,
+   "ctir_pct": 75.33509734239804,
+   "median_paired_diff": 869.5,
+   "mean_cot_bf16": 1522.8235294117646,
+   "mean_cot_rtn4": 2670.044117647059,
+   "ctir_pct_both_closed": 69.46153377596394,
+   "n_both_closed": 37,
+   "capped_bf16": 8,
+   "capped_rtn4": 30,
+   "capped_only_rtn4": 23,
+   "capped_only_bf16": 1,
+   "mcnemar_exact_p": 2.9802322387695312e-06,
+   "acc_bf16": 54,
+   "acc_rtn4": 34,
+   "wilcoxon_p": 7.648902707079474e-10
+  }
+ }
+}

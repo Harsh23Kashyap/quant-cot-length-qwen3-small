@@ -1,0 +1,28 @@
+{
+ "n": 10,
+ "mean_cot_bf16": 2317.9,
+ "mean_cot_rtn4": 3701.5,
+ "ctir_pct": 59.69196255231027,
+ "ctir_pct_ci95": [
+  3.982512875793508,
+  205.70143667277577
+ ],
+ "median_paired_diff": 848.5,
+ "median_paired_diff_ci95": [
+  0.0,
+  3526.5
+ ],
+ "sd_paired_diff": 2076.2357070215103,
+ "rtn_longer": 5,
+ "rtn_shorter": 1,
+ "ties": 4,
+ "wilcoxon_p": 0.09375,
+ "capped_bf16": 5,
+ "capped_rtn4": 8,
+ "ctir_pct_both_closed": 318.98496240601503,
+ "n_both_closed": 1,
+ "acc_bf16": 4,
+ "acc_rtn4": 0,
+ "seed": 20261201,
+ "bootstrap": 10000
+}

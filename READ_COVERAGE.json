@@ -1,0 +1,47 @@
+{
+  "paper": {
+    "title": "Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models",
+    "version": "arXiv 2606.25519v2",
+    "url": "https://arxiv.org/abs/2606.25519v2",
+    "pdf_sha256": "b57528ab3bc791bb7ead2d5ab7934b867afc380f878b00487e062248a0d10a80"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Background and Related Work",
+    "3 Experimental Setup",
+    "4 When Accuracy Preservation Fails to Predict Efficiency (Table 1)",
+    "5 Quantization Inflates Reasoning Tokens (CTIR definition, Table 2, Table 3)",
+    "8 Conclusion",
+    "D Additional evaluation details (Table 5, Table 6, prompt)"
+  ],
+  "pages_total": 12,
+  "pages_read": 8,
+  "pages_skimmed": 4,
+  "pages_read_list": [1, 2, 3, 4, 5, 8, 11, 12],
+  "pages_skimmed_list": [6, 7, 9, 10],
+  "figures_total": 7,
+  "figures_inspected": [
+    "Table 2, page 5, rendered as an image and checked against tables/CTIR_ratio.tex",
+    "Table 1, read from tables/accuracy.tex",
+    "Table 6, read from _s9_appendix.tex"
+  ],
+  "code": {
+    "repo": "none released by the authors",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Section 6 Anatomy of Reasoning-Token Inflation (pages 6 to 7, Figures 1 to 3)", "reason": "skimmed; step counts and repetitiveness use GPTQ INT3 on MBPP, not the reproduced cell"},
+    {"path": "Section 7 mitigation (pages 7 to 8, Figures 4 and 5, Table 4)", "reason": "skimmed; prompting, repetition penalty, calibration data and QAT are outside the reproduced cell"},
+    {"path": "References (page 9) and Appendix A to C, E (pages 10 to 12, Figures 6 and 7)", "reason": "skimmed; background and correctness-conditioned analysis for Qwen3-30B"}
+  ],
+  "open_questions": [
+    "GSM8K has 1,319 test problems (Table 5) but Qwen3-4B accuracies are whole numbers such as 94.0 and 91.0; the number of GSM8K problems actually evaluated is not stated.",
+    "The max_new_tokens or reasoning budget for the Table 2 runs is not stated; only the 4,096-token per-step budget for BFCLv4 is given.",
+    "How the CoT span is tokenised and split from the answer (the think tags) is stated only in a LaTeX comment, not in the visible text.",
+    "Whether RTN uses symmetric or asymmetric rounding, and min-max or absmax scales, is not stated."
+  ]
+}

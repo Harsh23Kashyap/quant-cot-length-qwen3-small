@@ -1,0 +1,9 @@
+{
+ "slug": "study-023",
+ "institution": "UIUC",
+ "area": "machine learning systems: quantization and reasoning length",
+ "accent": "#9e442d",
+ "type_pairing": "Cochin headings / Helvetica Neue text / Menlo tape figures",
+ "archetype": "tape sheet: question, paper result and our finding beside one saved problem's two tapes against the 4,096-token cap wall, then the paper half beside our half under setting-named headings, then a problem bench with problem list, evidence sheet, compare picker, tape playback and export, one 68-dot paired chart, then closed disclosures",
+ "signature": "paired chain-of-thought tapes, BF16 above RTN-INT4, drawn to scale against a cap wall"
+}

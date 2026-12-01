@@ -1,0 +1,11 @@
+{
+ "alpha": 0.05,
+ "power": 0.8,
+ "p_alt": 0.7,
+ "non_tied_pairs_needed": 54,
+ "dev_tie_fraction": 0.4,
+ "cohort_needed": 90,
+ "dev_rtn_longer": 5,
+ "dev_rtn_shorter": 1,
+ "dev_n": 10
+}
