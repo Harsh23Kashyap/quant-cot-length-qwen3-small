@@ -1,5 +1,7 @@
 # Quantization and chain-of-thought length at Qwen3-0.6B
 
+[Study website](https://harsh23kashyap.github.io/quant-cot-length-qwen3-small/)
+
 A small, sealed extension of one result from "Quantization Inflates Reasoning" (arXiv 2606.25519v2, CC BY 4.0). The paper's Table 2 reports that Qwen3-4B on GSM8K writes 1,139 chain-of-thought (CoT) tokens in BF16 and 1,548 under INT4 RTN, a 35.9% increase. This project asks a narrower question at a smaller scale.
 
 ## Question
