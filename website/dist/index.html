@@ -6,8 +6,6 @@
   <meta name="robots" content="noindex">
   <title>Does RTN-INT4 lengthen Qwen3-0.6B's chains of thought?</title>
   <meta name="description" content="An independent small-scale study of Quantization Inflates Reasoning: BF16 against RTN-INT4 chain-of-thought length on GSM8K problems.">
-  <script type="module" crossorigin src="/quant-cot-length-qwen3-small/assets/main-DT4qT-h6.js"></script>
-  <link rel="stylesheet" crossorigin href="/quant-cot-length-qwen3-small/assets/main-fSxlaUQL.css">
 <style id="study-focus-visibility">
 @layer study-focus-visibility {
   :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
@@ -17,6 +15,8 @@
   }
 }
 </style>
+  <script type="module" crossorigin src="/quant-cot-length-qwen3-small/assets/main-ypAn7twM.js"></script>
+  <link rel="stylesheet" crossorigin href="/quant-cot-length-qwen3-small/assets/main-fSxlaUQL.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
     <div id="app" hidden>
       <section class="lead" aria-labelledby="q">
         <div class="lead-text">
-          <h1 id="q">Does 4-bit quantization make a small reasoning model think longer?</h1>
-          <p class="paper-says"><span class="tag">The paper, Qwen3-4B, greedy</span> The source paper reports that Qwen3-4B on GSM8K writes 1,139 chain-of-thought tokens in BF16 and 1,548 under INT4 RTN, a 35.9% increase (Table 2).</p>
+          <h1 id="q">Does 4-bit quantization lengthen Qwen3’s reasoning traces?</h1>
           <p class="finding"><span class="tag">Our run, Qwen3-0.6B, sampling</span> On 68 GSM8K test problems, RTN-INT4 wrote the longer chain of thought on 55 of 61 non-tied problems (0.90) and the shorter one on 6 (exact sign test p = 5.4e-11).</p>
           <p class="control">Control: BF16 Qwen3-0.6B with the same prompt, sampling settings, per-problem seeds and 4,096-token cap averaged 1,522.8 tokens; RTN-INT4 averaged 2,670.0, a CTIR of +75.3%.</p>
+          <p class="paper-says"><span class="tag">The paper, Qwen3-4B, greedy</span> The source paper reports that Qwen3-4B on GSM8K writes 1,139 chain-of-thought tokens in BF16 and 1,548 under INT4 RTN, a 35.9% increase (Table 2).</p>
         </div>
         <figure class="lead-example" aria-labelledby="ex-cap">
           <figcaption id="ex-cap">Saved example: GSM8K test row 10, both tapes to the same scale, cap wall at 4,096 tokens</figcaption>
@@ -69,7 +69,7 @@
               <option value="all">All problems</option>
               <option value="longer">RTN-INT4 longer</option>
               <option value="shorter">RTN-INT4 shorter</option>
-              <option value="tie">Ties (both capped)</option>
+              <option value="tie">Same token count</option>
             </select>
             <ul id="case-list" class="scroll-region" role="listbox" aria-label="Problems" tabindex="0"></ul>
           </div>

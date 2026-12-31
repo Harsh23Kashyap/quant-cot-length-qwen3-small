@@ -40,17 +40,9 @@ The model (Qwen/Qwen3-0.6B, revision c1899de2) and the GSM8K test parquet (revis
 
 The shell scripts and the validator name absolute paths from the machine they ran on (the package folder and the shared GSM8K download). Edit `P=` in the scripts and `GSM8K` in the validator before running elsewhere.
 
-## Site
+## Website
 
-```
-cd website
-npm ci
-npm run build      # writes website/dist/
-npm run check      # data projection check
-npm run preview    # serves on 127.0.0.1
-```
-
-Set `SITE_BASE` to the path the host serves the site under before building (default `./`).
+[Build or preview the public site](website/README.md) using the saved case data.
 
 ## Evidence labels
 
@@ -59,7 +51,7 @@ Set `SITE_BASE` to the path the host serves the site under before building (defa
 - Second full run: clean rerun (same counts, 136 of 136 rows token-identical).
 - Protocol: locally frozen.
 - The paper's Qwen3-4B numbers: quoted, unrun here.
-- Site: locally QA checked (37 of 37 checks). Hosting: awaiting deployment.
+- Site: locally QA checked (37 of 37 checks). Published through GitHub Pages.
 
 ## Limits
 

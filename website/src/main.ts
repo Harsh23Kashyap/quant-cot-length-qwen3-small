@@ -84,16 +84,32 @@ function sheet(target: HTMLElement, c: Case, title: string): void {
   target.append(ex);
 }
 
-function renderList(): void {
+function visibleCases(): Case[] {
   const filter = $<HTMLSelectElement>("#filter").value;
+  return cases.filter((problem) => filter === "all" || kind(problem) === filter);
+}
+
+function renderList(): void {
   const list = $("#case-list");
+  const previousScroll = list.scrollTop;
   list.replaceChildren();
-  for (const c of cases) {
-    if (filter !== "all" && kind(c) !== filter) continue;
-    const li = el("li", { role: "option", "aria-selected": String(c.idx === selected), "data-idx": String(c.idx) });
-    li.append(el("span", {}, `Row ${c.idx}`), el("span", { class: "num muted" }, `${fmt(c.bf16.cot_tokens)} / ${fmt(c.rtn4.cot_tokens)}`));
-    li.addEventListener("click", () => select(c.idx));
+  list.removeAttribute("aria-activedescendant");
+  for (const problem of visibleCases()) {
+    const active = problem.idx === selected;
+    const id = `problem-${problem.idx}`;
+    const li = el("li", { id, role: "option", "aria-selected": String(active), "data-idx": String(problem.idx) });
+    li.append(el("span", {}, `Row ${problem.idx}`), el("span", { class: "num muted" }, `${fmt(problem.bf16.cot_tokens)} / ${fmt(problem.rtn4.cot_tokens)}`));
+    li.addEventListener("click", () => select(problem.idx));
     list.append(li);
+    if (active) list.setAttribute("aria-activedescendant", id);
+  }
+  list.scrollTop = previousScroll;
+  const active = list.querySelector('[aria-selected="true"]');
+  if (active) {
+    const option = active.getBoundingClientRect();
+    const viewport = list.getBoundingClientRect();
+    if (option.top < viewport.top) list.scrollTop += option.top - viewport.top;
+    else if (option.bottom > viewport.bottom) list.scrollTop += option.bottom - viewport.bottom;
   }
 }
 
@@ -170,22 +186,40 @@ function wire(): void {
   const prefs = readPrefs(PREFS_KEY, { filter: "all" });
   const filter = $<HTMLSelectElement>("#filter");
   if (["all", "longer", "shorter", "tie"].includes(prefs.filter)) filter.value = prefs.filter;
-  filter.addEventListener("change", () => { writePrefs(PREFS_KEY, { filter: filter.value }); renderList(); });
+  filter.addEventListener("change", () => {
+    writePrefs(PREFS_KEY, { filter: filter.value });
+    const visible = visibleCases();
+    if (visible.some((problem) => problem.idx === selected) || !visible.length) renderList();
+    else select(visible[0].idx);
+  });
   $<HTMLSelectElement>("#compare").addEventListener("change", (e) => {
     const v = (e.target as HTMLSelectElement).value;
     compareIdx = v ? Number(v) : null;
     renderCompare();
   });
-  $("#case-list").addEventListener("keydown", (e) => {
-    const visible = Array.from(document.querySelectorAll<HTMLElement>("#case-list li")).map((li) => Number(li.dataset.idx));
-    const at = visible.indexOf(selected);
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const next = visible[Math.max(0, Math.min(visible.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)))];
-      if (next !== undefined) select(next);
+  $("#case-list").addEventListener("keydown", (event) => {
+    const visible = visibleCases();
+    const current = visible.findIndex((problem) => problem.idx === selected);
+    let target;
+    switch (event.key) {
+      case "Home": target = visible[0]; break;
+      case "End": target = visible[visible.length - 1]; break;
+      case "ArrowDown": target = visible[Math.min(visible.length - 1, current + 1)]; break;
+      case "ArrowUp": target = visible[Math.max(0, current - 1)]; break;
+      default: return;
     }
+    event.preventDefault();
+    if (target) select(target.idx);
   });
-  $("#open-example").addEventListener("click", () => { select(EXAMPLE_IDX); $("#bench-h").scrollIntoView(); $("#case-list").focus(); });
+  $("#open-example").addEventListener("click", () => {
+    if (!visibleCases().some((problem) => problem.idx === EXAMPLE_IDX)) {
+      filter.value = "all";
+      writePrefs(PREFS_KEY, { filter: filter.value });
+    }
+    select(EXAMPLE_IDX);
+    $("#bench-h").scrollIntoView();
+    $("#case-list").focus();
+  });
   $("#play").addEventListener("click", () => { playback.reset(); playback.play(); });
   $("#pause").addEventListener("click", () => playback.pause());
   $("#export").addEventListener("click", exportComparison);
@@ -200,7 +234,8 @@ function render(d: StudyData): void {
   cap = d.cap as number;
   $("#lead-tapes").replaceChildren(tapes(byIdx(EXAMPLE_IDX)));
   wire();
-  select(selected);
+  const visible = visibleCases();
+  select(visible.find((problem) => problem.idx === selected)?.idx ?? visible[0]?.idx ?? selected);
 }
 
 async function start(): Promise<void> {

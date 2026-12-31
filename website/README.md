@@ -1,10 +1,15 @@
-# website
+# Website
 
-The study page: each chain of thought drawn as a tape against the 4,096-token cap, BF16 above RTN-INT4, for the 68 cohort problems, with a filter, a compare picker, playback and an export.
+Use the problem bench to compare the saved BF16 and RTN-INT4 traces.
 
-- `npm ci`, then `npm run build` (runs `build/project_data.py`, which checks result hashes before projecting the data, then Vite) and `npm run check` (`build/check_projection.py`).
-- `SITE_BASE` sets the base path (default `./`).
-- `tools/check_export.py <file>` accepts or rejects an exported comparison file.
-- Design notes: `UI-SPEC.md`, `UNSLOP_REVIEW.md`.
+Build the interface from the checked-in public data:
 
-`build/project_data.py` reads the GSM8K parquet from `../../cache/`, the shared download folder beside the package.
+```sh
+npm ci
+SITE_BASE=/quant-cot-length-qwen3-small/ npx --no-install vite build
+npm run check
+```
+
+Omit `SITE_BASE` for a preview at the server root. The full data generator expects the original research inputs described in the repository README.
+
+Check a downloaded packet with `python3 tools/check_export.py <file>`.
